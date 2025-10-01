@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Social Well-being & Community Engagement</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #e2e8f0;
+    margin: 0;
+    padding: 20px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #22d3ee;
+  }
+
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: auto;
+    grid-auto-rows: 320px;
+  }
+
+  .card {
+    background: #1e293b;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  }
+  .card h2 {
+    font-size: 16px;
+    color: #22d3ee;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .progress-ring {
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    flex:1;
+  }
+  .circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(#22d3ee 80%, #334155 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #facc15;
+  }
+
+  .info-box {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 6px;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  canvas {
+    max-height: 180px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🤝 Social Well-being & Community Engagement</h1>
+</header>
+
+<div class="dashboard">
+  <!-- Community Activity -->
+  <div class="card">
+    <h2>Community Activity</h2>
+    <div class="progress-ring">
+      <div class="circle">80%</div>
+    </div>
+    <div class="info-box">Active Participation Rate</div>
+  </div>
+
+  <!-- Event Participation -->
+  <div class="card">
+    <h2>Event Participation</h2>
+    <canvas id="eventChart"></canvas>
+  </div>
+
+  <!-- Social Connections -->
+  <div class="card">
+    <h2>Social Interactions</h2>
+    <canvas id="socialChart"></canvas>
+  </div>
+
+  <!-- Engagement Trend -->
+  <div class="card">
+    <h2>Engagement Trend</h2>
+    <canvas id="engagementTrend"></canvas>
+  </div>
+</div>
+
+<script>
+/* Event Participation Pie */
+new Chart(document.getElementById('eventChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Workshops', 'Sports', 'Volunteer', 'Cultural'],
+    datasets: [{
+      data: [35,25,20,20],
+      backgroundColor: ['#22d3ee','#22c55e','#facc15','#f97316'],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    maintainAspectRatio:false,
+    plugins: { legend: { labels: { color:'#94a3b8' } } }
+  }
+});
+
+/* Social Connections Radar */
+new Chart(document.getElementById('socialChart'), {
+  type:'radar',
+  data:{
+    labels:['Neighbor Interaction','Group Chats','Local Business Support','Shared Projects','Community Help'],
+    datasets:[{
+      label:'Current Connectivity',
+      data:[80,70,60,75,65],
+      borderColor:'#22c55e',
+      backgroundColor:'rgba(34,197,94,0.2)'
+    }]
+  },
+  options:{
+    maintainAspectRatio:false,
+    scales:{
+      r:{
+        ticks:{color:'#94a3b8'},
+        grid:{color:'#334155'},
+        pointLabels:{color:'#94a3b8'}
+      }
+    },
+    plugins:{legend:{labels:{color:'#94a3b8'}}}
+  }
+});
+
+/* Engagement Trend (Line) */
+new Chart(document.getElementById('engagementTrend'), {
+  type: 'line',
+  data: {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+    datasets: [{
+      label: 'Engagement Score',
+      data: [65,70,72,78,80,85,88],
+      borderColor:'#22d3ee',
+      backgroundColor:'rgba(34,211,238,0.2)',
+      fill:true,
+      tension:0.4,
+      pointRadius:4
+    }]
+  },
+  options: {
+    maintainAspectRatio:false,
+    scales: {
+      x:{ticks:{color:'#94a3b8'}},
+      y:{ticks:{color:'#94a3b8'}, beginAtZero:true}
+    },
+    plugins:{legend:{labels:{color:'#94a3b8'}}}
+  }
+});
+</script>
+
+</body>
+</html>
